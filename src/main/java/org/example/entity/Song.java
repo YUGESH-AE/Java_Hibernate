@@ -1,21 +1,19 @@
-package org.example;
+package org.example.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import jakarta.persistence.*;
+import lombok.*;
 
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString
 @Getter
 @Setter
 @Entity
+@Table(name = "song")
 public class Song {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "song_id")
     private int songId;
     @Column(name = "song_name")

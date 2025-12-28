@@ -1,30 +1,21 @@
 package org.example;
 
+import org.example.entity.Song;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.cfg.Configuration;
 
 /**
  * Hello world!
  *
  */
-public class App {
+public class CreateApp {
     public static void main(String[] args) {
         try {
-
-            Configuration configuration = new Configuration();
-            configuration.configure("hibernate.cfg.xml");
-            configuration.addAnnotatedClass(Song.class);
-
-            SessionFactory factory = configuration.buildSessionFactory();
-
             //initialize
-            Session session = factory.openSession();
+            Session session = HibernateUtils.getSessionFactory().openSession();
             Song song1 = new Song();
-            song1.setSongId(2);
             song1.setSongName("hare");
             song1.setSinger("yugesh ");
-
+            song1.setSongId(5);
             session.beginTransaction();
             session.persist(song1);
             session.getTransaction().commit();
